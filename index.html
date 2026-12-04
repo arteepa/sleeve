@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cover to Video — turn a cover and a master into a YouTube video</title>
+    <meta
+      name="description"
+      content="Free, private tool for musicians and labels: drop a cover and an audio master, get a 16:9 video up to 4K for YouTube. Runs in your browser; your files never leave your computer. Audio is never re-compressed."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cover to Video" />
+    <meta
+      property="og:description"
+      content="Drop a cover and an audio master, get a YouTube-ready video up to 4K. Free, private, runs in your browser. Your audio is never re-compressed."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_MX" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Cover to Video" />
+    <meta
+      name="twitter:description"
+      content="Drop a cover and an audio master, get a YouTube-ready video up to 4K. Free, private, runs in your browser."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#tool" data-i18n="skip">Skip to the tool</a>
+
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 18" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="16.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <rect x="11" y="4" width="10" height="10" fill="var(--accent)" />
+        </svg>
+        <span class="brand-name" data-app-name>Cover to Video</span>
+      </div>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:header.language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1 data-i18n="intro.title">Your cover and your master, made into a video for YouTube.</h1>
+        <p class="lede" data-i18n="intro.lede"></p>
+      </section>
+
+      <section id="tool" class="tool" tabindex="-1" data-i18n-attr="aria-label:tool.label">
+        <div class="stage-col">
+          <div class="stage" id="stage" data-state="empty">
+            <img id="stage-img" class="stage-img" alt="" hidden />
+            <button type="button" id="stage-pick" class="stage-pick">
+              <svg class="stage-icon" viewBox="0 0 48 24" aria-hidden="true">
+                <rect x="1" y="1" width="22" height="22" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M5 18l5-6 4 4 3-3 3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M29 9v6M33 5v14M37 8v8M41 3v18M45 10v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="stage-title" data-i18n="stage.empty.title"></span>
+              <span class="stage-hint" data-i18n="stage.empty.hint"></span>
+              <span class="stage-types" data-i18n="stage.empty.types"></span>
+            </button>
+          </div>
+          <p class="stage-caption" id="stage-caption" data-i18n="stage.caption" hidden></p>
+        </div>
+
+        <div class="controls-col">
+          <ul class="slots" role="list">
+            <li class="slot" id="slot-image" data-kind="image" data-filled="false">
+              <svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M6 17l4-5 3 3 2-2 3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div class="slot-body">
+                <span class="slot-label" data-i18n="slot.image.label"></span>
+                <span class="slot-name" data-slot-name></span>
+                <span class="slot-meta" data-slot-meta></span>
+                <span class="slot-warn" data-slot-warn hidden></span>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-quiet" data-slot-choose></button>
+                <button type="button" class="btn-quiet" data-slot-remove hidden></button>
+              </div>
+              <input type="file" data-slot-input hidden tabindex="-1" />
+            </li>
+            <li class="slot" id="slot-audio" data-kind="audio" data-filled="false">
+              <svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <div class="slot-body">
+                <span class="slot-label" data-i18n="slot.audio.label"></span>
+                <span class="slot-name" data-slot-name></span>
+                <span class="slot-meta" data-slot-meta></span>
+                <span class="slot-plan" data-slot-plan hidden></span>
+                <span class="slot-warn" data-slot-warn hidden></span>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-quiet" data-slot-choose></button>
+                <button type="button" class="btn-quiet" data-slot-remove hidden></button>
+              </div>
+              <input type="file" data-slot-input hidden tabindex="-1" />
+            </li>
+          </ul>
+
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+          <fieldset class="quality" id="quality">
+            <legend data-i18n="quality.legend"></legend>
+            <div class="segmented">
+              <label><input type="radio" name="resolution" value="2160p" /><span data-i18n="quality.2160p"></span></label>
+              <label><input type="radio" name="resolution" value="1440p" /><span data-i18n="quality.1440p"></span></label>
+              <label><input type="radio" name="resolution" value="1080p" /><span data-i18n="quality.1080p"></span></label>
+            </div>
+            <p class="quality-hint" id="quality-hint" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- One panel visible at a time, driven by state.phase -->
+          <div class="panel panel-action" id="panel-action">
+            <button type="button" class="btn-primary" id="create" data-i18n="action.create"></button>
+            <p class="action-hint" id="action-hint"></p>
+            <p class="privacy-note">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
+              <span data-i18n="action.privacy"></span>
+            </p>
+          </div>
+
+          <div class="panel panel-progress" id="panel-progress" hidden>
+            <div class="progress-head">
+              <span class="progress-stage" id="progress-stage" aria-live="polite"></span>
+              <span class="progress-pct" id="progress-pct"></span>
+            </div>
+            <div
+              class="progress-track"
+              id="progress-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              data-i18n-attr="aria-label:progress.title"
+            >
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-foot">
+              <span class="progress-elapsed" id="progress-elapsed"></span>
+              <button type="button" class="btn-quiet" id="cancel" data-i18n="progress.cancel"></button>
+            </div>
+            <p class="progress-note" data-i18n="progress.keepOpen"></p>
+          </div>
+
+          <div class="panel panel-done" id="panel-done" hidden tabindex="-1">
+            <h2 class="panel-title" data-i18n="done.title"></h2>
+            <a class="btn-primary" id="download" href="#" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span data-i18n="done.download"></span>
+            </a>
+            <p class="done-file" id="done-file"></p>
+            <dl class="done-meta">
+              <div><dt data-i18n="done.size"></dt><dd id="done-size"></dd></div>
+              <div><dt data-i18n="done.resolution"></dt><dd id="done-resolution"></dd></div>
+              <div><dt data-i18n="done.duration"></dt><dd id="done-duration"></dd></div>
+              <div><dt data-i18n="done.renderTime"></dt><dd id="done-time"></dd></div>
+            </dl>
+            <p class="done-hint" data-i18n="done.hint"></p>
+            <button type="button" class="btn-quiet" id="another" data-i18n="done.another"></button>
+          </div>
+
+          <div class="panel panel-error" id="panel-error" hidden role="alert" tabindex="-1">
+            <h2 class="panel-title" data-i18n="error.title"></h2>
+            <p class="error-message" id="error-message"></p>
+            <div class="error-actions">
+              <button type="button" class="btn-secondary" id="retry-lower" data-i18n="error.tryLower" hidden></button>
+              <button type="button" class="btn-quiet" id="retry" data-i18n="error.retry"></button>
+            </div>
+            <details class="error-details" id="error-details" hidden>
+              <summary data-i18n="error.details"></summary>
+              <pre id="error-log"></pre>
+            </details>
+          </div>
+
+          <p class="engine-status" id="engine-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="faq.title"></h2>
+        <details>
+          <summary data-i18n="faq.private.q"></summary>
+          <p data-i18n="faq.private.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.4k.q"></summary>
+          <p data-i18n="faq.4k.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.audio.q"></summary>
+          <p data-i18n="faq.audio.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.browsers.q"></summary>
+          <p data-i18n="faq.browsers.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.mov.q"></summary>
+          <p data-i18n="faq.mov.a"></p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-credit"></p>
+      <p id="footer-oss"></p>
+      <p data-i18n="footer.ffmpeg"></p>
+    </footer>
+
+    <div class="drop-overlay" id="drop-overlay" hidden aria-hidden="true">
+      <span data-i18n="drop.overlay"></span>
+    </div>
+
+    <input type="file" id="pick-any" multiple hidden tabindex="-1" />
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

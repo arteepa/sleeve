@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>engine test</title>
+    <style>
+      body { font: 13px/1.4 system-ui, sans-serif; margin: 16px; }
+      pre { background: #111; color: #ddd; padding: 8px; max-height: 60vh; overflow: auto; white-space: pre-wrap; }
+      label { margin-right: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>engine test (throwaway)</h1>
+    <p>
+      <label>image <input id="image" type="file" accept="image/*" /></label>
+      <label>audio <input id="audio" type="file" accept="audio/*,.flac,.aif,.aiff" /></label>
+    </p>
+    <p>
+      <label>resolution
+        <select id="res"><option>2160p</option><option>1440p</option><option selected>1080p</option></select>
+      </label>
+      <label>background <input id="bg" value="#000000" size="8" /></label>
+      <button id="probe">probe</button>
+      <button id="render">render</button>
+      <button id="abort">abort</button>
+      <a id="dl" hidden>download</a>
+    </p>
+    <p>Dev: <code>?image=cover-3000.jpg&amp;audio=short.mp3&amp;res=1080p&amp;run=1&amp;save=1</code> loads files from test-assets/.</p>
+    <progress id="bar" max="1" value="0" style="width: 100%"></progress>
+    <pre id="log"></pre>
+    <script type="module" src="/src/engine-test.ts"></script>
+  </body>
+</html>
