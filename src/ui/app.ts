@@ -23,6 +23,7 @@ export function startApp(): void {
     resolution: defaultResolution(),
     engine: { state: 'idle', ratio: 0 },
     notice: null,
+    attempted: false,
     progress: null,
     renderStartedAt: 0,
     result: null,
@@ -36,7 +37,16 @@ export function startApp(): void {
   let renderAbort: AbortController | null = null;
   let tickTimer: number | undefined;
 
-  if (useMockEngine) console.info('[cover-to-video] Using the mock engine (?mock=1).');
+  if (useMockEngine) {
+    console.info('[sleeve] Using the mock engine (?mock=1).');
+    const badge = document.createElement('div');
+    badge.textContent = 'MOCK ENGINE (?mock=1): downloads are fake';
+    badge.setAttribute('role', 'status');
+    badge.style.cssText =
+      'position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;padding:4px 10px;' +
+      'background:#d00;color:#fff;font:600 12px/1.4 system-ui,sans-serif;border-radius:0 0 6px 6px;pointer-events:none';
+    document.body.append(badge);
+  }
 
   // ---- Engine warm-up ------------------------------------------------------
 
@@ -53,7 +63,7 @@ export function startApp(): void {
       .then(
         () => set({ engine: { state: 'ready', ratio: 1 } }),
         (err) => {
-          console.warn('[cover-to-video] Engine preload failed', err);
+          console.warn('[sleeve] Engine preload failed', err);
           set({ engine: { state: 'failed', ratio: 0 } });
         },
       );
@@ -145,13 +155,17 @@ export function startApp(): void {
 
   async function createVideo(): Promise<void> {
     const s = get();
-    if (!canRender(s) || !s.image || !s.audio) return;
+    if (!canRender(s) || !s.image || !s.audio) {
+      if (s.phase === 'edit') set({ attempted: true });
+      return;
+    }
     clearResult();
     const ac = new AbortController();
     renderAbort = ac;
     set({
       phase: 'rendering',
       notice: null,
+      attempted: false,
       error: null,
       progress: { stage: 'loading-engine', ratio: 0 },
       renderStartedAt: Date.now(),
@@ -209,7 +223,7 @@ export function startApp(): void {
     clearResult();
     removeImage();
     removeAudio();
-    set({ phase: 'edit', notice: null, error: null, progress: null });
+    set({ phase: 'edit', notice: null, attempted: false, error: null, progress: null });
   }
 
   function retry(resolution?: Resolution): void {

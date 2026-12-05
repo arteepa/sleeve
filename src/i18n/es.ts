@@ -9,15 +9,12 @@ export const es: Messages = {
   'skip': 'Ir a la herramienta',
   'header.language': 'Idioma',
 
-  'intro.title': 'Tu portada y tu master, convertidos en un video para YouTube.',
+  'intro.title': 'Tu track, en un video para YouTube.',
   'intro.lede':
-    'Agrega una imagen de portada y un archivo de audio. Te llevas un video 16:9 de hasta 4K con tu audio intacto. Todo pasa en esta pestaña: tus archivos nunca salen de tu computadora.',
+    'Video 16:9 de hasta 4K con tu audio intacto.',
 
   'tool.label': 'Haz un video',
 
-  'stage.empty.title': 'Suelta aquí tu portada y tu audio',
-  'stage.empty.hint': 'o haz clic para elegir archivos',
-  'stage.empty.types': 'JPG, PNG, WebP · WAV, AIFF, FLAC, MP3, M4A',
   'stage.caption': 'Vista previa: así se va a ver tu video, tal cual.',
   'stage.alt': 'Vista previa del cuadro del video con tu portada centrada sobre negro',
 
@@ -65,9 +62,9 @@ export const es: Messages = {
   'quality.1080p.hint': '1080p: la más rápida. Ideal para celulares y computadoras viejitas.',
 
   'action.create': 'Crear video',
-  'action.needBoth': 'Agrega una portada y un audio para empezar.',
   'action.needImage': 'Agrega una imagen de portada para empezar.',
   'action.needAudio': 'Agrega un archivo de audio para empezar.',
+  'action.needBoth': 'Agrega una imagen de portada y un archivo de audio para crear el video.',
   'action.privacy': 'Se hace en tu computadora. No se sube nada.',
 
   'engine.loading': 'Preparando el motor de video · {pct}',
@@ -119,6 +116,7 @@ export const es: Messages = {
   'tab.done': 'Video listo · {app}',
 
   'drop.overlay': 'Suelta para agregar',
+  'drop.hint': 'Arrastra tu portada y tu audio',
 
   'faq.title': 'Preguntas',
   'faq.private.q': '¿Mis archivos se suben a algún lado?',
@@ -135,10 +133,10 @@ export const es: Messages = {
     'En Chrome, Edge, Firefox y Safari actualizados, en computadora. Las pistas largas en 4K necesitan mucha memoria; en celular o tablet, elige 1080p. La primera vez, la página descarga el motor de video (unos 32 MB).',
   'faq.mov.q': '¿Por qué mi video es un archivo .mov?',
   'faq.mov.a':
-    'El audio sin compresión o sin pérdida (WAV, AIFF, FLAC, ALAC) va en un archivo .mov, porque el .mp4 no lo soporta bien. YouTube acepta .mov sin problema. El audio MP3 y AAC va en un .mp4 normal.',
+    'El .mov guarda tu audio tal cual, sea cual sea el formato: el .mp4 no soporta bien el audio sin compresión (WAV, AIFF, FLAC), y en Mac un MP3 dentro de un .mp4 se reproduce sin sonido. YouTube acepta .mov sin problema.',
 
-  'footer.credit': 'Una herramienta gratuita de {label}',
-  'footer.label': 'Better Future',
-  'footer.oss': 'Código abierto · GPL-2.0-or-later',
-  'footer.ffmpeg': 'Usa FFmpeg (ffmpeg.wasm) con x264.',
+  'footer.credit': 'made by {label}',
+  'footer.label': 'artee.xyz',
+  'footer.oss': 'OSS • GPL2.0+',
+  'footer.ffmpeg': 'ffmpeg.wasm',
 };

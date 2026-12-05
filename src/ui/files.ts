@@ -8,7 +8,6 @@ const IMAGE_MIME = ['image/jpeg', 'image/png', 'image/webp'];
 
 export const IMAGE_ACCEPT = [...IMAGE_MIME, ...IMAGE_EXT.map((e) => `.${e}`)].join(',');
 export const AUDIO_ACCEPT = ['audio/*', ...AUDIO_EXT.map((e) => `.${e}`)].join(',');
-export const ANY_ACCEPT = `${IMAGE_ACCEPT},${AUDIO_ACCEPT}`;
 
 export function extensionOf(name: string): string {
   const dot = name.lastIndexOf('.');

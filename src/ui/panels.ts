@@ -38,7 +38,18 @@ export function setupPanels(h: PanelHandlers) {
   const retryLower = $('retry-lower') as HTMLButtonElement;
   const details = $('error-details') as HTMLDetailsElement;
 
-  create.addEventListener('click', () => h.onCreate());
+  create.addEventListener('click', () => {
+    h.onCreate();
+    // Pressed again while something is still missing: nudge the hint and the empty slots.
+    const s = lastState;
+    if (s && s.phase === 'edit' && !canRender(s)) {
+      for (const el of [actionHint, ...document.querySelectorAll<HTMLElement>('.slot[data-missing="true"]')]) {
+        el.classList.remove('nudge');
+        void el.offsetWidth;
+        el.classList.add('nudge');
+      }
+    }
+  });
   $('cancel').addEventListener('click', () => h.onCancel());
   $('another').addEventListener('click', () => h.onAnother());
   $('retry').addEventListener('click', () => h.onRetry());
@@ -61,17 +72,25 @@ export function setupPanels(h: PanelHandlers) {
 
     // Action
     const ready = canRender(s);
-    create.disabled = !ready;
+    // The button lives in the quality row, outside the action panel.
+    // Always enabled: pressing it early explains what's missing instead.
+    create.hidden = s.phase !== 'edit';
+    const missingAudio = !s.audio || !!s.audio.error;
     actionHint.textContent = ready
       ? ''
       : !s.image && !s.audio
-        ? t('action.needBoth')
+        ? s.attempted
+          ? t('action.needBoth')
+          : ''
         : !s.image
-          ? t('action.needImage')
-          : !s.audio || s.audio.error
+          ? ''
+          : missingAudio
             ? t('action.needAudio')
-            : '';
+            : s.attempted && s.audio?.probing
+              ? t('audio.probing')
+              : '';
     actionHint.hidden = !actionHint.textContent;
+    actionHint.dataset.alert = String(s.attempted && !ready);
 
     // Notice
     notice.textContent = s.notice ? t(s.notice.key, s.notice.params) : '';
@@ -117,12 +136,10 @@ export function setupPanels(h: PanelHandlers) {
     engineStatus.textContent =
       e.state === 'loading'
         ? t('engine.loading', { pct: formatPercent(e.ratio) })
-        : e.state === 'ready'
-          ? t('engine.ready')
-          : e.state === 'failed'
-            ? t('engine.failed')
-            : '';
-    engineStatus.hidden = e.state === 'idle' || s.phase !== 'edit';
+        : e.state === 'failed'
+          ? t('engine.failed')
+          : '';
+    engineStatus.hidden = !engineStatus.textContent || s.phase !== 'edit';
 
     // Tab title
     document.title =
@@ -137,8 +154,8 @@ export function setupPanels(h: PanelHandlers) {
       if (s.phase === 'done') download.focus();
       else if (s.phase === 'error') error.focus();
       else if (s.phase === 'edit' && prev.phase !== 'edit') {
-        if (!create.disabled) create.focus();
-        else document.getElementById('stage-pick')?.focus();
+        if (canRender(s)) create.focus();
+        else document.querySelector<HTMLButtonElement>('#slot-image [data-slot-choose]')?.focus();
       } else if (s.phase === 'rendering') ($('cancel') as HTMLButtonElement).focus();
     }
   }

@@ -12,15 +12,12 @@ export const en = {
   'skip': 'Skip to the tool',
   'header.language': 'Language',
 
-  'intro.title': 'Your cover and your master, made into a video for YouTube.',
+  'intro.title': 'Your track, as a video for YouTube.',
   'intro.lede':
-    'Add a cover image and an audio file. You get a 16:9 video up to 4K with your audio untouched. It all happens in this browser tab: your files never leave your computer.',
+    'A 16:9 video up to 4K with your audio untouched.',
 
   'tool.label': 'Make a video',
 
-  'stage.empty.title': 'Drop your cover and audio here',
-  'stage.empty.hint': 'or click to choose files',
-  'stage.empty.types': 'JPG, PNG, WebP · WAV, AIFF, FLAC, MP3, M4A',
   'stage.caption': 'Preview: this is exactly how your video will look.',
   'stage.alt': 'Preview of the video frame with your cover centered on black',
 
@@ -68,9 +65,9 @@ export const en = {
   'quality.1080p.hint': '1080p: the fastest. Best for phones and older computers.',
 
   'action.create': 'Create video',
-  'action.needBoth': 'Add a cover and an audio file to start.',
   'action.needImage': 'Add a cover image to start.',
   'action.needAudio': 'Add an audio file to start.',
+  'action.needBoth': 'Add a cover image and an audio file to create the video.',
   'action.privacy': 'Made on this computer. Nothing is uploaded.',
 
   'engine.loading': 'Getting the video engine ready · {pct}',
@@ -122,6 +119,7 @@ export const en = {
   'tab.done': 'Video ready · {app}',
 
   'drop.overlay': 'Drop to add',
+  'drop.hint': 'Drag your cover and audio',
 
   'faq.title': 'Questions',
   'faq.private.q': 'Are my files uploaded anywhere?',
@@ -138,12 +136,12 @@ export const en = {
     'Recent Chrome, Edge, Firefox and Safari on a computer. Long tracks at 4K need a lot of memory; on phones and tablets, choose 1080p. The first time, the page downloads the video engine (about 32 MB).',
   'faq.mov.q': 'Why is my video a .mov file?',
   'faq.mov.a':
-    'Uncompressed and lossless audio (WAV, AIFF, FLAC, ALAC) goes into a .mov file, because .mp4 doesn’t properly support it. YouTube accepts .mov. MP3 and AAC audio go into a regular .mp4.',
+    '.mov keeps your audio exactly as it is, whatever the format: .mp4 doesn’t properly support uncompressed audio (WAV, AIFF, FLAC), and on a Mac an MP3 inside an .mp4 plays silent. YouTube accepts .mov.',
 
-  'footer.credit': 'A free tool by {label}',
-  'footer.label': 'Better Future',
-  'footer.oss': 'Open source · GPL-2.0-or-later',
-  'footer.ffmpeg': 'Uses FFmpeg (ffmpeg.wasm) with x264.',
+  'footer.credit': 'made by {label}',
+  'footer.label': 'artee.xyz',
+  'footer.oss': 'OSS • GPL2.0+',
+  'footer.ffmpeg': 'ffmpeg.wasm',
 };
 
 export type MessageKey = keyof typeof en;

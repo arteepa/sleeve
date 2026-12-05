@@ -49,6 +49,8 @@ export interface State {
   engine: EngineStatus;
   /** File feedback (wrong type, too large, cancelled…). Cleared on the next file action. */
   notice: Notice | null;
+  /** The user pressed "Create video" before the files were ready: point at what's missing. */
+  attempted: boolean;
   progress: Progress | null;
   renderStartedAt: number;
   result: RenderResult | null;

@@ -1,46 +1,34 @@
 /* ==========================================================================
-   Cover to Video — one page, one flow. Dark by default, light via the OS.
+   sleeve — one page, one flow. Dark, with the artee.xyz palette.
    The cover art is the hero: everything else stays quiet.
    ========================================================================== */
 
 :root {
+  /* Palette from artee.xyz (dark only, like the author's site). */
   color-scheme: dark;
-  --bg: #0b0b0c;
-  --surface: #141416;
-  --surface-2: #1e1e21;
-  --line: #2a2a2e;
-  --line-strong: #3d3d43;
-  --text: #f3f2ee;
-  --muted: #a3a29c;
-  --accent: #ff6b3d;
-  --accent-hover: #ff825a;
-  --on-accent: #1a0903;
+  --bg: #1c1c1c;
+  --surface: #232323;
+  --surface-2: #2b2b2b;
+  --line: #424242;
+  --line-strong: #5a5a5a;
+  --text: #ffedde;
+  --muted: #b5a99e;
+  /* One level darker than --muted, for quiet hints. */
+  --faint: #8a8078;
+  --accent: #8a71ff;
+  --accent-hover: #a48fff;
+  --on-accent: #1c1c1c;
   --warn: #f0b955;
   --frame: #000;
+  /* One level darker than --bg, for inset cards. */
+  --sunken: #161616;
 
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font: 'Sometype Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --mono: 'Sometype Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --radius: 6px;
   --pad: clamp(20px, 4vw, 48px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #f5f4f0;
-    --surface: #ecebe6;
-    --surface-2: #e1dfd8;
-    --line: #d8d6ce;
-    --line-strong: #b9b6ad;
-    --text: #151513;
-    --muted: #595852;
-    --accent: #c2410c;
-    --accent-hover: #a8370a;
-    --on-accent: #ffffff;
-    --warn: #8a5300;
-  }
 }
 
 /* ---- Base --------------------------------------------------------------- */
@@ -145,7 +133,7 @@ main,
   align-items: center;
   gap: 10px;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .brand-mark {
   width: 32px;
@@ -184,20 +172,23 @@ main,
 /* ---- Intro -------------------------------------------------------------- */
 
 .intro {
-  padding-block: clamp(24px, 6vw, 72px) clamp(28px, 4vw, 48px);
-  max-width: 52rem;
+  padding-block: clamp(8px, 2vw, 20px) clamp(16px, 2.5vw, 28px);
+  text-align: center;
 }
 .intro h1 {
-  font-size: clamp(1.875rem, 1.1rem + 3vw, 3.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: 0;
   font-weight: 650;
 }
 .lede {
-  margin-top: 20px;
-  max-width: 60ch;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+main > .privacy-note {
+  margin-top: 24px;
 }
 
 /* ---- Tool --------------------------------------------------------------- */
@@ -234,6 +225,41 @@ main,
     0 24px 48px -24px rgb(0 0 0 / 0.5);
 }
 
+/* Empty: just the outline and the drop hint. No fill, no shadow until there is a real picture. */
+.stage[data-state='empty'] {
+  background: none;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 24px;
+  color: var(--faint);
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.stage[data-state='empty'] .drop-hint {
+  display: flex;
+}
+.drop-hint span {
+  max-width: 32ch;
+}
+.drop-hint svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--accent);
+}
+
 .stage-img {
   position: absolute;
   inset: 0;
@@ -260,51 +286,6 @@ main,
   }
 }
 
-.stage-pick {
-  position: absolute;
-  inset: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px;
-  border: 1px dashed #3d3d43;
-  border-radius: 2px;
-  background: none;
-  color: #f3f2ee;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 200ms ease, background-color 200ms ease;
-}
-.stage-pick:hover,
-.stage-pick:focus-visible {
-  border-color: var(--accent);
-  background: rgb(255 255 255 / 0.03);
-}
-.stage-pick:focus-visible {
-  outline-offset: -4px;
-}
-.stage-icon {
-  width: 56px;
-  height: 28px;
-  margin-bottom: 10px;
-  color: #8f8e88;
-}
-.stage-title {
-  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.375rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-.stage-hint {
-  color: #a3a29c;
-}
-.stage-types {
-  margin-top: 8px;
-  color: #8f8e88;
-  font-size: 0.8125rem;
-}
-
 .stage-caption {
   margin-top: 12px;
   color: var(--muted);
@@ -312,6 +293,14 @@ main,
 }
 
 /* ---- Controls column ---------------------------------------------------- */
+
+/* Drop hint + file slots, one level darker than the page. */
+.files-card {
+  padding-inline: 16px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+}
 
 .controls-col {
   display: flex;
@@ -324,16 +313,18 @@ main,
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
 }
 
 .slot {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) auto;
-  gap: 4px 14px;
+  gap: 2px 14px;
   align-items: start;
   padding-block: 16px;
   border-top: 1px solid var(--line);
+}
+.slot:first-child {
+  border-top: 0;
 }
 .slot-icon {
   width: 24px;
@@ -344,11 +335,36 @@ main,
 .slot[data-filled='true'] .slot-icon {
   color: var(--accent);
 }
+/* "Create video" was pressed without this file. */
+.slot[data-missing='true'] .slot-icon,
+.slot[data-missing='true'] .slot-name {
+  color: var(--warn);
+}
+.slot[data-missing='true'] [data-slot-choose] {
+  border-color: var(--warn);
+}
+/* The body's lines join the slot grid: label and file name sit beside the
+   buttons, everything below them runs the full width of the box. */
 .slot-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: contents;
+}
+.slot-icon {
+  grid-column: 1;
+  grid-row: 1;
+}
+.slot-label {
+  grid-column: 2;
+  grid-row: 1;
+}
+.slot-name {
+  grid-column: 2;
+  grid-row: 2;
   min-width: 0;
+}
+.slot-meta,
+.slot-plan,
+.slot-warn {
+  grid-column: 2 / -1;
 }
 .slot-label {
   font-weight: 600;
@@ -387,6 +403,8 @@ main,
   font-size: 0.875rem;
 }
 .slot-actions {
+  grid-column: 3;
+  grid-row: 1 / span 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -415,7 +433,7 @@ main,
   color: var(--on-accent);
   font-size: 1.0625rem;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 150ms ease, transform 150ms var(--ease-out);
@@ -429,12 +447,6 @@ main,
 }
 .btn-primary:active {
   transform: translateY(1px);
-}
-.btn-primary:disabled {
-  background: var(--surface-2);
-  color: var(--muted);
-  cursor: not-allowed;
-  transform: none;
 }
 
 .btn-quiet,
@@ -480,13 +492,32 @@ main,
   font-weight: 600;
   font-size: 0.875rem;
 }
+.render-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+.render-row .btn-primary {
+  width: auto;
+  min-height: 40px;
+  padding-block: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .render-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .segmented {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 3px;
   gap: 3px;
+  background: var(--sunken);
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius) + 3px);
+  border-radius: calc(var(--radius) + 2px);
 }
 .segmented label {
   position: relative;
@@ -504,21 +535,23 @@ main,
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 6px 8px;
-  border-radius: var(--radius);
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 1px);
+  font-size: 0.875rem;
   color: var(--muted);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 .segmented label:hover span {
   color: var(--text);
 }
 .segmented input:checked + span {
   background: var(--surface-2);
+  border-color: var(--line-strong);
   color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--accent);
 }
 .segmented input:focus-visible + span {
   outline: 2px solid var(--accent);
@@ -532,7 +565,7 @@ main,
   cursor: not-allowed;
 }
 .quality-hint {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -549,7 +582,7 @@ main,
 }
 .panel-title {
   font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-weight: 650;
 }
 
@@ -557,9 +590,21 @@ main,
   color: var(--muted);
   font-size: 0.875rem;
 }
+.action-hint[data-alert='true'] {
+  color: var(--warn);
+}
+.nudge {
+  animation: nudge 320ms var(--ease-out);
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
 .privacy-note {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   color: var(--muted);
   font-size: 0.875rem;
@@ -584,7 +629,7 @@ main,
 .progress-pct {
   font-size: 1.5rem;
   font-weight: 650;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 .progress-track {
@@ -714,12 +759,13 @@ main,
 
 .faq {
   max-width: 46rem;
-  margin-top: clamp(72px, 10vw, 128px);
+  margin: clamp(72px, 10vw, 128px) auto 0;
 }
 .faq h2 {
+  text-align: center;
   margin-bottom: 16px;
   font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-weight: 650;
 }
 .faq details {
@@ -730,7 +776,7 @@ main,
 }
 .faq summary {
   position: relative;
-  padding: 18px 40px 18px 0;
+  padding: 18px 32px 18px 0;
   font-weight: 550;
   cursor: pointer;
   list-style: none;
@@ -759,22 +805,49 @@ main,
   color: var(--accent);
 }
 .faq details p {
-  padding-bottom: 20px;
-  max-width: 65ch;
+  padding: 0 32px 20px 0;
   color: var(--muted);
 }
 
 /* ---- Footer ------------------------------------------------------------- */
 
+/* Full-bleed and stuck to the bottom of the viewport; the text stays aligned
+   with the 1200px column. */
 .site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  max-width: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 24px;
-  margin-top: clamp(64px, 8vw, 112px);
-  padding-block: 28px 40px;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  padding-inline: max(var(--pad), calc((100% - 1200px) / 2 + var(--pad)));
   border-top: 1px solid var(--line);
+  background: var(--bg);
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.footer-ffmpeg::before {
+  content: '•';
+  margin-right: 8px;
+}
+@media (max-width: 640px) {
+  .site-footer {
+    padding-block: 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  /* Keep the bar short on phones; the FFmpeg credit stays in the README. */
+  .footer-ffmpeg {
+    display: none;
+  }
 }
 
 /* ---- Drop overlay ------------------------------------------------------- */
@@ -799,7 +872,7 @@ main,
 .drop-overlay span {
   font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   font-weight: 650;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 /* ---- Small screens ------------------------------------------------------ */
@@ -814,18 +887,9 @@ main,
   }
   .slot-actions {
     grid-column: 2;
+    grid-row: auto;
     justify-content: flex-start;
     margin-top: 6px;
-  }
-  .stage-pick {
-    inset: 8px;
-    gap: 2px;
-  }
-  .stage-icon {
-    margin-bottom: 4px;
-  }
-  .stage-types {
-    display: none;
   }
 }
 

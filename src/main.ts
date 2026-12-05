@@ -1,3 +1,4 @@
+import '@fontsource-variable/sometype-mono';
 import './styles/main.css';
 import { getLocale, onLocaleChange, resolveInitialLocale, setLocale, type Locale } from './i18n';
 import { startApp } from './ui/app';

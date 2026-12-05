@@ -9,11 +9,11 @@ export interface PreviewHandlers {
 /**
  * The 16:9 black stage. The cover uses object-fit: contain, which is exactly the
  * engine's framing: fit inside the frame, centered, never cropped.
+ * Without a cover the stage is an empty black frame, with no text; files are dropped anywhere on the page.
  */
 export function setupPreview(h: PreviewHandlers): (s: State) => void {
   const stage = document.getElementById('stage')!;
   const img = document.getElementById('stage-img') as HTMLImageElement;
-  const pick = document.getElementById('stage-pick') as HTMLButtonElement;
   const caption = document.getElementById('stage-caption')!;
 
   img.addEventListener('load', () => {
@@ -38,7 +38,7 @@ export function setupPreview(h: PreviewHandlers): (s: State) => void {
     const hasImage = !!url;
     img.hidden = !hasImage;
     img.alt = hasImage ? t('stage.alt') : '';
-    pick.hidden = hasImage;
-    caption.hidden = !hasImage;
+    // Keep the caption's space so the layout doesn't jump when the cover arrives.
+    caption.style.visibility = hasImage ? '' : 'hidden';
   };
 }

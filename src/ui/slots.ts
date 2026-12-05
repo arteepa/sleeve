@@ -48,6 +48,7 @@ export function setupSlots(): (s: State) => void {
     // Cover
     const img = s.image;
     image.root.dataset.filled = String(!!img);
+    image.root.dataset.missing = String(s.attempted && !img);
     image.name.textContent = img ? img.file.name : t('slot.image.empty');
     image.name.title = img?.file.name ?? '';
     image.meta.textContent = img
@@ -63,6 +64,7 @@ export function setupSlots(): (s: State) => void {
     // Audio
     const a = s.audio;
     audio.root.dataset.filled = String(!!a);
+    audio.root.dataset.missing = String(s.attempted && !a);
     audio.root.dataset.error = String(!!a?.error);
     audio.name.textContent = a ? a.file.name : t('slot.audio.empty');
     audio.name.title = a?.file.name ?? '';

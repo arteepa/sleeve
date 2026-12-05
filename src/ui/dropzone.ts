@@ -1,4 +1,4 @@
-import { ANY_ACCEPT, AUDIO_ACCEPT, IMAGE_ACCEPT, type FileKind } from './files';
+import { AUDIO_ACCEPT, IMAGE_ACCEPT, type FileKind } from './files';
 
 export interface DropzoneHandlers {
   /** Files from a drop or a picker. `expected` is set when picked from a specific slot. */
@@ -11,22 +11,10 @@ export interface DropzoneHandlers {
 /**
  * Wires every way to add a file:
  *  - drag files anywhere on the page (both at once or one by one)
- *  - the empty preview stage (opens a multi-file picker)
  *  - each slot's Choose/Replace and Remove buttons
  */
 export function setupDropzone(h: DropzoneHandlers): void {
   const overlay = document.getElementById('drop-overlay')!;
-  const pickAny = document.getElementById('pick-any') as HTMLInputElement;
-  pickAny.accept = ANY_ACCEPT;
-
-  document.getElementById('stage-pick')!.addEventListener('click', () => {
-    if (h.isEnabled()) pickAny.click();
-  });
-  pickAny.addEventListener('change', () => {
-    const files = Array.from(pickAny.files ?? []);
-    pickAny.value = '';
-    if (files.length) h.onFiles(files);
-  });
 
   for (const kind of ['image', 'audio'] as const) {
     const slot = document.getElementById(`slot-${kind}`)!;
