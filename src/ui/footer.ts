@@ -16,7 +16,7 @@ export function renderFooter(): void {
   const [before, after = ''] = t('footer.credit').split('{label}');
   credit.replaceChildren(
     document.createTextNode(before),
-    linkOrText(t('footer.label'), LINKS.betterFuture),
+    linkOrText(t('footer.label'), LINKS.author),
     document.createTextNode(after),
   );
 

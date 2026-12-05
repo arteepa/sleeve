@@ -62,11 +62,17 @@ const STAGE_ORDER: Stage[] = ['loading-engine', 'reading-files', 'encoding-video
 
 /** Outputs above this go to OPFS (disk-backed File) instead of an in-memory Blob. */
 const OPFS_THRESHOLD = 256 * 1024 * 1024;
-const OPFS_DIR = 'cover-to-video';
+const OPFS_DIR = 'sleeve';
+/** Folder used before the rename to sleeve; removed on startup. */
+const LEGACY_OPFS_DIR = 'cover-to-video';
 /** OPFS outputs older than this are deleted when an engine is created. */
 const OPFS_MAX_AGE_MS = 6 * 3600 * 1000;
 
 const LOSSLESS_DECODE = new Set(['flac', 'alac', 'wavpack', 'ape', 'tta']);
+/**
+ * Compressed codecs copied untouched. Every output is .mov: it holds PCM, and
+ * macOS (QuickTime, Quick Look) plays an MP3 track inside .mp4 silent.
+ */
 const COMPRESSED_COPY = new Set(['mp3', 'aac']);
 
 /* --------------------------------------------------------------- utilities */
@@ -197,7 +203,7 @@ function planFor(stream: Record<string, string | number | undefined>): Pick<Audi
     else pcmCodec = 'pcm_s32le';
     return { lossless: true, plan: 'pcm', container: 'mov', pcmCodec };
   }
-  if (COMPRESSED_COPY.has(codec)) return { lossless: false, plan: 'copy', container: 'mp4' };
+  if (COMPRESSED_COPY.has(codec)) return { lossless: false, plan: 'copy', container: 'mov' };
   throw new EngineError('unsupported-audio', `Unsupported audio codec: ${codec || 'unknown'}`);
 }
 
@@ -520,7 +526,9 @@ class FFEngine implements Engine {
 async function cleanOldOpfsOutputs(): Promise<void> {
   try {
     if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return;
-    const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle(OPFS_DIR);
+    const root = await navigator.storage.getDirectory();
+    await root.removeEntry(LEGACY_OPFS_DIR, { recursive: true }).catch(() => {});
+    const dir = await root.getDirectoryHandle(OPFS_DIR);
     const now = Date.now();
     for await (const [name, handle] of dir as unknown as AsyncIterable<[string, FileSystemHandle]>) {
       if (handle.kind !== 'file') continue;

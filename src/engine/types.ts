@@ -31,7 +31,7 @@ export interface AudioInfo {
    *  - 'pcm'   : losslessly decoded to PCM (FLAC, ALAC)
    */
   plan: 'copy' | 'pcm';
-  /** Container the output will use: PCM audio -> 'mov', compressed audio -> 'mp4'. */
+  /** Container the output will use. Always 'mov' now; 'mp4' is kept in the type for compatibility. */
   container: 'mov' | 'mp4';
 }
 

@@ -45,11 +45,11 @@ function fakeInfo(file: File): AudioInfo {
     aif: { codec: 'pcm_s24be', sampleRate: 44100, channels: 2, lossless: true, plan: 'copy', container: 'mov', bytesPerSec: 264600 },
     aiff: { codec: 'pcm_s16be', sampleRate: 44100, channels: 2, lossless: true, plan: 'copy', container: 'mov', bytesPerSec: 176400 },
     flac: { codec: 'flac', sampleRate: 96000, channels: 2, lossless: true, plan: 'pcm', container: 'mov', bytesPerSec: 300000 },
-    m4a: { codec: 'aac', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mp4', bytesPerSec: 32000 },
-    aac: { codec: 'aac', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mp4', bytesPerSec: 32000 },
+    m4a: { codec: 'aac', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mov', bytesPerSec: 32000 },
+    aac: { codec: 'aac', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mov', bytesPerSec: 32000 },
   };
   const row = table[ext] ?? {
-    codec: 'mp3', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mp4', bytesPerSec: 40000,
+    codec: 'mp3', sampleRate: 44100, channels: 2, lossless: false, plan: 'copy', container: 'mov', bytesPerSec: 40000,
   };
   const { bytesPerSec, ...info } = row;
   return { ...info, durationSec: Math.max(1, file.size / bytesPerSec) };
@@ -122,7 +122,7 @@ export function createMockEngine(): Engine {
       const base = opts.audio.name.replace(/\.[^.]+$/, '') || 'video';
       return {
         blob: new Blob([new Uint8Array(1024)], { type: audio.container === 'mov' ? 'video/quicktime' : 'video/mp4' }),
-        filename: `${base}.${audio.container}`,
+        filename: `${base}-MOCK.${audio.container}`,
         container: audio.container,
         width,
         height,

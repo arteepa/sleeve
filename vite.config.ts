@@ -61,7 +61,7 @@ export default defineConfig(({ command }) => ({
   // The ffmpeg worker is our own module (src/engine/ffmpeg.worker.ts); the core
   // is fetched at runtime from public/ffmpeg/, so @ffmpeg/* never goes through
   // the dep optimizer.
-  optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util', '@ffmpeg/core'] },
+  optimizeDeps: { exclude: ['@ffmpeg/core'] },
   worker: { format: 'es' },
   build: {
     target: 'es2022',

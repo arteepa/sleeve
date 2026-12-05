@@ -1,4 +1,4 @@
-# Cover to Video
+# sleeve
 
 A free tool for independent musicians and small labels. Drop a cover image and an audio master, click once, and download a video ready to upload to YouTube: the cover centered on a black 16:9 frame, as long as the track.
 
@@ -16,7 +16,7 @@ The page runs [FFmpeg](https://ffmpeg.org/) compiled to WebAssembly ([ffmpeg.was
 3. The audio is attached without lossy re-encoding:
    - WAV / AIFF (PCM), MP3 and AAC are stream-copied untouched.
    - FLAC and ALAC are decoded losslessly to PCM (identical samples).
-4. PCM audio goes into a `.mov` file (YouTube accepts it); MP3/AAC go into `.mp4`.
+4. The output is always a `.mov` file (YouTube accepts it): it holds PCM untouched, and macOS plays MP3-in-MP4 silent.
 
 The ffmpeg core (~32 MB) is served from this site, never from a CDN, and is downloaded in the background as soon as you add a file.
 
@@ -31,6 +31,8 @@ npm install
 npm run dev      # local dev server
 npm run build    # typecheck + production build into dist/
 ```
+
+Open `/engine-test.html` on the dev server to drive the engine directly, without the interface (useful for testing browsers). With files in the gitignored `test-assets/` folder, `?image=cover.jpg&audio=song.wav&res=1080p&run=1` loads them and renders automatically. It is left out of production builds unless `ENGINE_TEST=1` is set.
 
 Add `?mock=1` to the URL to develop the interface against a fake engine (`src/ui/dev-mock-engine.ts`); `&fail=<error-code>` simulates an engine error. Add `?lang=en` or `?lang=es` to force a language.
 

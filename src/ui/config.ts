@@ -3,15 +3,15 @@
  */
 
 /** Working product name. Used in the header, <title> and every string with {app}. */
-export const APP_NAME = 'Cover to Video';
+export const APP_NAME = 'sleeve';
 
 /** Leave empty to render plain text instead of a link. */
 export const LINKS = {
-  /** e.g. 'https://betterfuture.example' */
-  betterFuture: '',
-  /** e.g. 'https://github.com/owner/cover-to-video' */
+  /** The author's site, linked from the footer credit. */
+  author: 'https://artee.xyz',
+  /** e.g. 'https://github.com/owner/sleeve' */
   repo: '',
 };
 
 /** localStorage key for the remembered manual language choice. */
-export const LANG_STORAGE_KEY = 'ctv.lang';
+export const LANG_STORAGE_KEY = 'sleeve.lang';
