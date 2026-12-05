@@ -3,29 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>sleeve — turn a cover and a master into a YouTube video</title>
-    <meta
-      name="description"
-      content="Free, private tool for musicians and labels: drop a cover and an audio master, get a 16:9 video up to 4K for YouTube. Runs in your browser; your files never leave your computer. Audio is never re-compressed."
-    />
+    <!-- Title, description, canonical, hreflang, Open Graph and JSON-LD per locale: scripts/vite-i18n-pages.ts -->
+    <!--i18n-head-->
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c1c1c" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="sleeve" />
-    <meta
-      property="og:description"
-      content="Drop a cover and an audio master, get a YouTube-ready video up to 4K. Free, private, runs in your browser. Your audio is never re-compressed."
-    />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_MX" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="sleeve" />
-    <meta
-      name="twitter:description"
-      content="Drop a cover and an audio master, get a YouTube-ready video up to 4K. Free, private, runs in your browser."
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#tool" data-i18n="skip">Skip to the tool</a>
@@ -73,12 +55,12 @@
               </svg>
               <div class="slot-body">
                 <span class="slot-label" data-i18n="slot.image.label"></span>
-                <span class="slot-name" data-slot-name></span>
+                <span class="slot-name" data-slot-name data-i18n-initial="slot.image.empty"></span>
                 <span class="slot-meta" data-slot-meta></span>
                 <span class="slot-warn" data-slot-warn hidden></span>
               </div>
               <div class="slot-actions">
-                <button type="button" class="btn-quiet" data-slot-choose></button>
+                <button type="button" class="btn-quiet" data-slot-choose data-i18n-initial="slot.choose"></button>
                 <button type="button" class="btn-quiet" data-slot-remove hidden></button>
               </div>
               <input type="file" data-slot-input hidden tabindex="-1" />
@@ -89,13 +71,13 @@
               </svg>
               <div class="slot-body">
                 <span class="slot-label" data-i18n="slot.audio.label"></span>
-                <span class="slot-name" data-slot-name></span>
+                <span class="slot-name" data-slot-name data-i18n-initial="slot.audio.empty"></span>
                 <span class="slot-meta" data-slot-meta></span>
                 <span class="slot-plan" data-slot-plan hidden></span>
                 <span class="slot-warn" data-slot-warn hidden></span>
               </div>
               <div class="slot-actions">
-                <button type="button" class="btn-quiet" data-slot-choose></button>
+                <button type="button" class="btn-quiet" data-slot-choose data-i18n-initial="slot.choose"></button>
                 <button type="button" class="btn-quiet" data-slot-remove hidden></button>
               </div>
               <input type="file" data-slot-input hidden tabindex="-1" />
@@ -188,10 +170,27 @@
       </p>
 
       <section class="faq" aria-labelledby="faq-title">
+        <p class="about" data-i18n="about.text"></p>
         <h2 id="faq-title" data-i18n="faq.title"></h2>
+        <details>
+          <summary data-i18n="faq.howto.q"></summary>
+          <p data-i18n="faq.howto.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.mp3.q"></summary>
+          <p data-i18n="faq.mp3.a"></p>
+        </details>
         <details>
           <summary data-i18n="faq.private.q"></summary>
           <p data-i18n="faq.private.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.free.q"></summary>
+          <p data-i18n="faq.free.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.image.q"></summary>
+          <p data-i18n="faq.image.a"></p>
         </details>
         <details>
           <summary data-i18n="faq.4k.q"></summary>
@@ -208,6 +207,10 @@
         <details>
           <summary data-i18n="faq.mov.q"></summary>
           <p data-i18n="faq.mov.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.compare.q"></summary>
+          <p data-i18n="faq.compare.a"></p>
         </details>
       </section>
     </main>

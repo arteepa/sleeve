@@ -5,16 +5,17 @@
  * Placeholders use {name}. {app} is always filled with APP_NAME.
  */
 export const en = {
-  'meta.title': '{app} — turn a cover and a master into a YouTube video',
+  'meta.title': '{app} — turn audio + a cover image into a YouTube video (free, up to 4K)',
   'meta.description':
-    'Free, private tool for musicians and labels: drop a cover and an audio master, get a 16:9 video up to 4K for YouTube. Runs in your browser; your files never leave your computer. Audio is never re-compressed.',
+    'Turn an MP3, WAV or FLAC and a cover image into a video for YouTube, up to 4K. Free, no account, no watermark. Your files are never uploaded.',
+  'meta.imageAlt': '{app}: a cover image centered on a black 16:9 video frame',
 
   'skip': 'Skip to the tool',
   'header.language': 'Language',
 
   'intro.title': 'Your track, as a video for YouTube.',
   'intro.lede':
-    'A 16:9 video up to 4K with your audio untouched.',
+    'Drop an MP3, WAV or FLAC and a cover image; get a 16:9 video up to 4K with your audio untouched.',
 
   'tool.label': 'Make a video',
 
@@ -121,10 +122,25 @@ export const en = {
   'drop.overlay': 'Drop to add',
   'drop.hint': 'Drag your cover and audio',
 
+  'about.text':
+    '{app} is a free, open-source tool that turns an audio file and a cover image into a video for YouTube, up to 4K. It runs in your browser, so your files are never uploaded. No account, no watermark.',
+
   'faq.title': 'Questions',
+  'faq.howto.q': 'How do I upload a song to YouTube with its cover art?',
+  'faq.howto.a':
+    'Three steps. 1. Add your cover image. 2. Add your audio file. 3. Click Create video, download the file and upload it to YouTube as it is: in YouTube Studio, choose Create, then Upload videos.',
+  'faq.mp3.q': 'Can I upload an MP3 or WAV directly to YouTube?',
+  'faq.mp3.a':
+    'No. YouTube only accepts video files, so a song needs a picture to go with it. That’s why {app} exists: it puts your audio and your cover together in a video file that YouTube accepts.',
   'faq.private.q': 'Are my files uploaded anywhere?',
   'faq.private.a':
     'No. The video is made inside this browser tab, on your computer. Your cover and your master are never sent to a server, which makes it safe for unreleased music. The page only downloads the video engine itself. There are no accounts, no ads and no analytics.',
+  'faq.free.q': 'Is it free? Is there a watermark?',
+  'faq.free.a':
+    'Free, and there’s no watermark on your video. No account, no sign-up, and you can make as many videos as you like. {app} is open source, under the GPL.',
+  'faq.image.q': 'What image size should I use?',
+  'faq.image.a':
+    'A square cover of 3000 × 3000 px, the usual size for a release, is ideal. For 4K the cover should be at least 2160 px tall; smaller images are scaled up and look softer. Any shape works: the cover is fitted inside a black 16:9 frame, never cropped or stretched. JPG, PNG or WebP.',
   'faq.4k.q': 'Why make a 4K video for a still cover?',
   'faq.4k.a':
     'YouTube streams higher-resolution uploads at a higher quality, so your cover looks sharper, especially fine detail and text. It doesn’t change the sound: YouTube’s audio quality is the same at every resolution. 4K takes longer to make; 1080p is faster and lighter on memory.',
@@ -137,6 +153,10 @@ export const en = {
   'faq.mov.q': 'Why is my video a .mov file?',
   'faq.mov.a':
     '.mov keeps your audio exactly as it is, whatever the format: .mp4 doesn’t properly support uncompressed audio (WAV, AIFF, FLAC), and on a Mac an MP3 inside an .mp4 plays silent. YouTube accepts .mov.',
+
+  'faq.compare.q': 'How is it different from other MP3-to-video converters?',
+  'faq.compare.a':
+    'Most online converters, such as TunesToTube or web video editors, upload your files to a server, and the free ones often put a watermark on your video or ask you to sign up. {app} is free and still adds no watermark: the video is yours, clean, with no account. It’s made on your own computer, so your files never leave it. Your audio also goes into the video as it is, without lossy re-compression.',
 
   'footer.credit': 'made by {label}',
   'footer.label': 'artee.xyz',

@@ -1,6 +1,8 @@
-# sleeve
+# sleeve: turn audio and a cover image into a YouTube video
 
-A free tool for independent musicians and small labels. Drop a cover image and an audio master, click once, and download a video ready to upload to YouTube: the cover centered on a black 16:9 frame, as long as the track.
+**sleeve** is a free, open-source tool that turns an audio file (MP3, WAV, FLAC, AIFF, M4A) and a cover image into a video for YouTube, up to 4K, right in your browser. No upload, no account, no watermark. Use it at **https://tools.artee.xyz/sleeve/** ([en español](https://tools.artee.xyz/sleeve/es/)).
+
+Made for independent musicians and small labels. Drop a cover image and an audio master, click once, and download a video ready to upload to YouTube: the cover centered on a black 16:9 frame, as long as the track.
 
 - **Private.** Everything runs in your browser tab. Your files are never uploaded, which makes it safe for unreleased masters.
 - **Up to 4K.** Choose 2160p, 1440p or 1080p. Higher-resolution uploads get a sharper cover on YouTube.
@@ -36,12 +38,28 @@ Open `/engine-test.html` on the dev server to drive the engine directly, without
 
 Add `?mock=1` to the URL to develop the interface against a fake engine (`src/ui/dev-mock-engine.ts`); `&fail=<error-code>` simulates an engine error. Add `?lang=en` or `?lang=es` to force a language.
 
+### Languages
+
+English lives at `/`, Spanish at `/es/`. The strings live only in `src/i18n/en.ts` and `es.ts`; the build writes them into `dist/index.html` and `dist/es/index.html` (`scripts/vite-i18n-pages.ts`), so the text, title, description, canonical, hreflang, Open Graph tags and JSON-LD are in the HTML for search engines and assistants that don't run JavaScript. In `index.html`, `data-i18n` and `data-i18n-attr` are filled at build time and again at runtime; `data-i18n-initial` only at build time (the UI scripts own those elements afterwards). The dev server renders `/es/` in Spanish too.
+
+Which language the page shows:
+
+1. `?lang=en` or `?lang=es` wins.
+2. `/es/` is always Spanish.
+3. At `/`: a remembered manual choice, else Spanish for a Spanish browser, else English. When that is Spanish, the page switches in place and moves the address to `es/` with `history.replaceState` (no reload, no redirect).
+
+The EN/ES switch never reloads the page, so loaded files stay in memory: it swaps the strings and the head metadata in place, moves the address to the other language's URL, and remembers the choice.
+
+The public URL used in the metadata is `SITE_URL` in `src/ui/config.ts`; `public/sitemap.xml` and `public/llms.txt` repeat it. The social image is `public/og.png` (1200 × 630).
+
 Project layout:
 
 - `src/engine/` — the ffmpeg.wasm engine. `types.ts` is the contract with the interface.
 - `src/ui/` — the page: state, drop zone, preview, quality, progress/result panels.
-- `src/i18n/` — English (source of truth) and Spanish strings.
+- `src/i18n/` — English (source of truth) and Spanish strings, locale resolution, and per-locale head metadata (`page-meta.ts`).
+- `scripts/vite-i18n-pages.ts` — Vite plugin that writes the strings into `index.html` and generates `es/index.html`.
 - `scripts/prepare-ffmpeg.mjs` — copies the ffmpeg core into `public/ffmpeg/` before dev and build.
+- `public/` — favicon, social image, `sitemap.xml` and `llms.txt`, copied as is.
 
 ## Privacy
 

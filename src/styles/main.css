@@ -761,6 +761,12 @@ main > .privacy-note {
   max-width: 46rem;
   margin: clamp(72px, 10vw, 128px) auto 0;
 }
+/* What the tool is, in a sentence or two: the line an assistant or a search snippet can quote. */
+.faq .about {
+  margin-bottom: clamp(40px, 6vw, 64px);
+  color: var(--muted);
+  text-align: center;
+}
 .faq h2 {
   text-align: center;
   margin-bottom: 16px;

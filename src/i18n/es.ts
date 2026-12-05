@@ -2,16 +2,17 @@ import type { Messages } from './en';
 
 /** Spanish (Mexico), tú. Must satisfy every key in en.ts. */
 export const es: Messages = {
-  'meta.title': '{app}: convierte tu portada y tu master en un video para YouTube',
+  'meta.title': '{app} — convierte tu audio y portada en un video para YouTube (gratis, hasta 4K)',
   'meta.description':
-    'Herramienta gratuita y privada para músicos y sellos: suelta una portada y tu master de audio y obtén un video 16:9 de hasta 4K para YouTube. Funciona en tu navegador; tus archivos nunca salen de tu computadora. El audio nunca se vuelve a comprimir.',
+    'Convierte un MP3, WAV o FLAC y una portada en un video para YouTube, hasta 4K. Gratis, sin cuenta y sin marca de agua. Tus archivos nunca se suben.',
+  'meta.imageAlt': '{app}: una portada centrada en un cuadro de video negro 16:9',
 
   'skip': 'Ir a la herramienta',
   'header.language': 'Idioma',
 
   'intro.title': 'Tu track, en un video para YouTube.',
   'intro.lede':
-    'Video 16:9 de hasta 4K con tu audio intacto.',
+    'Suelta un MP3, WAV o FLAC y una imagen de portada; obtén un video 16:9 de hasta 4K con tu audio intacto.',
 
   'tool.label': 'Haz un video',
 
@@ -118,10 +119,25 @@ export const es: Messages = {
   'drop.overlay': 'Suelta para agregar',
   'drop.hint': 'Arrastra tu portada y tu audio',
 
+  'about.text':
+    '{app} es una herramienta gratis y de código abierto que convierte un archivo de audio y una imagen de portada en un video para YouTube, de hasta 4K. Funciona en tu navegador, así que tus archivos nunca se suben. Sin cuenta y sin marca de agua.',
+
   'faq.title': 'Preguntas',
+  'faq.howto.q': '¿Cómo subo una canción a YouTube con su portada?',
+  'faq.howto.a':
+    'En tres pasos. 1. Agrega tu imagen de portada. 2. Agrega tu archivo de audio. 3. Haz clic en Crear video, descarga el archivo y súbelo a YouTube tal cual: en YouTube Studio, elige Crear y luego Subir videos.',
+  'faq.mp3.q': '¿Puedo subir un MP3 o un WAV directo a YouTube?',
+  'faq.mp3.a':
+    'No. YouTube solo acepta archivos de video, así que una canción necesita una imagen que la acompañe. Para eso existe {app}: junta tu audio y tu portada en un archivo de video que YouTube acepta.',
   'faq.private.q': '¿Mis archivos se suben a algún lado?',
   'faq.private.a':
     'No. El video se hace dentro de esta pestaña, en tu computadora. Tu portada y tu master nunca se mandan a un servidor, así que puedes usarlo con música que todavía no sale. La página solo descarga el motor de video. No hay cuentas, ni anuncios, ni analíticas.',
+  'faq.free.q': '¿Es gratis? ¿Le pone marca de agua?',
+  'faq.free.a':
+    'Es gratis y tu video no lleva marca de agua. No necesitas cuenta ni registrarte, y puedes hacer todos los videos que quieras. {app} es de código abierto, con licencia GPL.',
+  'faq.image.q': '¿De qué tamaño debe ser la imagen?',
+  'faq.image.a':
+    'Lo ideal es una portada cuadrada de 3000 × 3000 px, el tamaño habitual de un lanzamiento. Para 4K, la portada debe medir al menos 2160 px de alto; las imágenes más chicas se agrandan y se ven menos nítidas. Sirve cualquier proporción: la portada se ajusta dentro de un cuadro negro 16:9, sin recortarse ni deformarse. JPG, PNG o WebP.',
   'faq.4k.q': '¿Para qué un video en 4K si la portada no se mueve?',
   'faq.4k.a':
     'YouTube reproduce con más calidad los videos que subes en mayor resolución, así que tu portada se ve más nítida, sobre todo los detalles finos y el texto. No cambia el sonido: la calidad de audio de YouTube es la misma en todas las resoluciones. El 4K tarda más en hacerse; el 1080p es más rápido y usa menos memoria.',
@@ -134,6 +150,10 @@ export const es: Messages = {
   'faq.mov.q': '¿Por qué mi video es un archivo .mov?',
   'faq.mov.a':
     'El .mov guarda tu audio tal cual, sea cual sea el formato: el .mp4 no soporta bien el audio sin compresión (WAV, AIFF, FLAC), y en Mac un MP3 dentro de un .mp4 se reproduce sin sonido. YouTube acepta .mov sin problema.',
+
+  'faq.compare.q': '¿En qué se diferencia de otros convertidores de MP3 a video?',
+  'faq.compare.a':
+    'La mayoría de los convertidores en línea, como TunesToTube o los editores de video en la web, suben tus archivos a un servidor, y los gratuitos suelen poner marca de agua en tu video o pedir que te registres. {app} es gratis y aun así no pone marca de agua: el video es tuyo, limpio y sin cuenta. Se hace en tu propia computadora, así que tus archivos nunca salen de ahí. Además, tu audio entra al video tal cual, sin volver a comprimirlo con pérdida.',
 
   'footer.credit': 'made by {label}',
   'footer.label': 'artee.xyz',

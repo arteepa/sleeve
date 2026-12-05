@@ -7,8 +7,7 @@ The site is static. The browser does the work; the server only stores the built 
 | | |
 |---|---|
 | Version | 0.1.0 |
-| Source | git `971086a` plus uncommitted working-tree changes on 2026-12-04. Not a clean commit. |
-| Files hash | SHA-256 `e197b2d0ad849f6c9ad99b3fc0129fae13ef486852fe0a32071da66dabce97cb` over the relative path, size, and bytes of each file in `public/` |
+| Source | git `main`, clean build of the commit that last changed this file or later; deployed 2026-12-05 |
 | Listen | none. The tools gateway mounts this directory. |
 | Files | `/srv/apps/sleeve/public` |
 | Route | `/sleeve/` on `tools.artee.xyz` |
@@ -26,10 +25,11 @@ npm run build
 
 ```sh
 curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8100/sleeve/
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8100/sleeve/es/
 curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8100/sleeve/ffmpeg/manifest.json
 ```
 
-The built page uses relative URLs, so it has to be opened at `/sleeve/`, with the slash. `/sleeve` redirects there. Hashed files under `assets/` can be cached for a year. `index.html` is `no-cache`. The ffmpeg core is the split files under `ffmpeg/`; the page checks their size and SHA-256.
+The built pages use relative URLs, so they have to be opened at `/sleeve/` and `/sleeve/es/` (Spanish), with the slash. `/sleeve` redirects there. Hashed files under `assets/` can be cached for a year. `index.html` is `no-cache`. The ffmpeg core is the split files under `ffmpeg/`; the page checks their size and SHA-256.
 
 The gateway config is the `tools/` directory in the piserver repository. This application does not run its own container.
 

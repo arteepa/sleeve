@@ -11,13 +11,14 @@ function setupLanguageSwitch(): void {
   for (const b of buttons) {
     b.addEventListener('click', () => {
       const lang = b.dataset.lang as Locale;
-      if (lang !== getLocale()) setLocale(lang, true);
+      if (lang !== getLocale()) setLocale(lang, { remember: true, syncUrl: true });
     });
   }
   onLocaleChange(sync);
   sync();
 }
 
-setLocale(resolveInitialLocale());
+const initial = resolveInitialLocale();
+setLocale(initial.locale, { syncUrl: initial.syncUrl });
 setupLanguageSwitch();
 startApp();

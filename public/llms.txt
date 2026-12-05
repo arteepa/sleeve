@@ -1,0 +1,21 @@
+# sleeve
+
+> Free, open-source browser tool that turns an audio file (MP3, WAV, FLAC, AIFF, M4A) and a cover image into a video for YouTube, up to 4K. Files are never uploaded.
+
+YouTube only accepts video files, so a song needs a picture to go with it. sleeve puts the cover image on a black 16:9 frame, as long as the track, and gives you a video file to upload to YouTube.
+
+## Key facts
+
+- Free, and still no watermark on the video (unlike many free converters). No account, no ads, no analytics, no limit on how many videos you make.
+- Private: the video is made in the browser tab with ffmpeg.wasm. The audio and the cover never leave the computer.
+- Output: 16:9 video at 4K (2160p), 1440p or 1080p, as a .mov file that YouTube accepts.
+- Audio is not re-compressed: WAV, AIFF, MP3 and AAC are copied as they are; FLAC and ALAC are decoded losslessly to PCM.
+- The cover (JPG, PNG or WebP) is fitted inside the frame, never cropped or stretched. A square cover of 3000 × 3000 px is ideal; for 4K it should be at least 2160 px tall.
+- Works in recent Chrome, Edge, Firefox and Safari on a computer. The first use downloads the video engine (about 32 MB).
+- License: GPL-2.0-or-later. Made by Pablo Artee (https://artee.xyz).
+
+## Links
+
+- [sleeve (English)](https://tools.artee.xyz/sleeve/)
+- [sleeve (español)](https://tools.artee.xyz/sleeve/es/)
+- [Source code](https://github.com/arteepa/sleeve)

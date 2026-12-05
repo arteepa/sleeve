@@ -2,6 +2,7 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, statSync } 
 import { basename, join, resolve } from 'node:path';
 import type { Connect, Plugin } from 'vite';
 import { defineConfig } from 'vite';
+import { i18nPages } from './scripts/vite-i18n-pages.ts';
 
 const root = import.meta.dirname;
 const testAssets = join(root, 'test-assets');
@@ -72,5 +73,5 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-  plugins: command === 'serve' || engineTest ? [engineTestAssets()] : [],
+  plugins: [i18nPages(), ...(command === 'serve' || engineTest ? [engineTestAssets()] : [])],
 }));

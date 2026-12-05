@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tools.artee.xyz/sleeve/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.artee.xyz/sleeve/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.artee.xyz/sleeve/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.artee.xyz/sleeve/" />
+  </url>
+  <url>
+    <loc>https://tools.artee.xyz/sleeve/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.artee.xyz/sleeve/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.artee.xyz/sleeve/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.artee.xyz/sleeve/" />
+  </url>
+</urlset>

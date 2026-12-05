@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Open Graph image for sleeve (1200x630). Source for public/og.png.
+       Render with Sometype Mono (node_modules/@fontsource-variable/sometype-mono,
+       woff2 converted to TTF) using @resvg/resvg-js, outside the repo:
+         mkdir -p /tmp/og && cd /tmp/og && npm i @resvg/resvg-js wawoff2 && node -e "
+           const fs=require('fs'),R=require('@resvg/resvg-js').Resvg,w=require('wawoff2'),r='REPO';
+           w.decompress(fs.readFileSync(r+'/node_modules/@fontsource-variable/sometype-mono/files/sometype-mono-latin-wght-normal.woff2')).then(b=>{
+             fs.writeFileSync('s.ttf',Buffer.from(b));
+             fs.writeFileSync(r+'/public/og.png',new R(fs.readFileSync(r+'/scripts/og.svg','utf8'),{font:{fontFiles:['s.ttf'],loadSystemFonts:false,defaultFontFamily:'Sometype Mono'}}).render().asPng())})"
+       (replace REPO with the absolute repo path). -->
+  <rect width="1200" height="630" fill="#1c1c1c"/>
+  <g transform="translate(0 14)">
+  <!-- brand mark: viewBox 0 0 32 18 from index.html, scaled x10 -->
+  <g transform="translate(440 72) scale(10)">
+    <rect x="0.75" y="0.75" width="30.5" height="16.5" rx="1.5" fill="none" stroke="#ffedde" stroke-width="1.5"/>
+    <rect x="11" y="4" width="10" height="10" fill="#8a71ff"/>
+  </g>
+  <g font-family="Sometype Mono, Menlo, monospace" text-anchor="middle">
+    <text x="600" y="368" font-size="104" font-weight="400" fill="#ffedde" letter-spacing="-2">sleeve</text>
+    <!-- "audio + cover → YouTube video": 29 cells of 0.58em (25.52px at 44px),
+         centred on x=600. The arrow (cell 15 of 29) is drawn as a path because the
+         Sometype latin subset has no U+2192. -->
+    <text x="230" y="452" font-size="44" fill="#ffedde" text-anchor="start">audio + cover</text>
+    <text x="638.3" y="452" font-size="44" fill="#ffedde" text-anchor="start">YouTube video</text>
+  </g>
+  <g fill="none" stroke="#ffedde" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M589 438.5 H610.5 M603 431 L610.5 438.5 L603 446"/>
+  </g>
+  <g font-family="Sometype Mono, Menlo, monospace" text-anchor="middle">
+    <text x="600" y="532" font-size="34" fill="#b5a99e">free · in your browser · up to 4K</text>
+  </g>
+  </g>
+</svg>
