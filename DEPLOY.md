@@ -7,10 +7,14 @@ The site is static. The browser does the work; the server only stores the built 
 | | |
 |---|---|
 | Version | 0.1.0 |
-| Source | git `main`, clean build of the commit that last changed this file or later; deployed 2026-12-05 |
+| Source | git `main`, clean build of the commit that last changed this file or later; deployed 2026-12-06 |
 | Listen | none. The tools gateway mounts this directory. |
 | Files | `/srv/apps/sleeve/public` |
 | Route | `/sleeve/` on `tools.artee.xyz` |
+
+## Usage count
+
+When a video finishes on `tools.artee.xyz`, the page sends `navigator.sendBeacon('/_e/sleeve/render_ok')` (`src/ui/usage.ts`): no body, no parameters. The tools gateway writes whitelisted events to `/srv/apps/tools/logs/events.log` without IP or user agent; see `tools/DEPLOY.md` in the piserver repository. Nothing is sent on localhost or with `?mock=1`.
 
 ## Deploy
 
