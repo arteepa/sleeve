@@ -7,7 +7,7 @@ Made for independent musicians and small labels. Drop a cover image and an audio
 - **Private.** Everything runs in your browser tab. Your files are never uploaded, which makes it safe for unreleased masters.
 - **Up to 4K.** Choose 2160p, 1440p or 1080p. Higher-resolution uploads get a sharper cover on YouTube.
 - **Audio untouched.** The audio is never re-compressed. Lossless masters stay lossless.
-- No accounts, no ads, no limits, no analytics. Open source.
+- No accounts, no ads, no limits. Open source.
 
 ## How it works
 
@@ -63,7 +63,7 @@ Project layout:
 
 ## Privacy
 
-The site makes no requests other than loading its own files. Your images and audio are read and processed locally in your browser and are never sent anywhere. There are no cookies, trackers or analytics. A manual language choice is remembered in your browser's local storage.
+The site only makes requests to its own server. Your images and audio are read and processed locally in your browser and are never sent anywhere. There are no cookies or trackers. A manual language choice is remembered in your browser's local storage.
 
 ## License
 

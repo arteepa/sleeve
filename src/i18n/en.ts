@@ -134,7 +134,7 @@ export const en = {
     'No. YouTube only accepts video files, so a song needs a picture to go with it. That’s why {app} exists: it puts your audio and your cover together in a video file that YouTube accepts.',
   'faq.private.q': 'Are my files uploaded anywhere?',
   'faq.private.a':
-    'No. The video is made inside this browser tab, on your computer. Your cover and your master are never sent to a server, which makes it safe for unreleased music. The page only downloads the video engine itself. There are no accounts, no ads and no analytics.',
+    'No. The video is made inside this browser tab, on your computer. Your cover and your master are never sent to a server, which makes it safe for unreleased music. The page only downloads the video engine itself. There are no accounts and no ads.',
   'faq.free.q': 'Is it free? Is there a watermark?',
   'faq.free.a':
     'Free, and there’s no watermark on your video. No account, no sign-up, and you can make as many videos as you like. {app} is open source, under the GPL.',

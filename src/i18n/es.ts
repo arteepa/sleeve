@@ -131,7 +131,7 @@ export const es: Messages = {
     'No. YouTube solo acepta archivos de video, así que una canción necesita una imagen que la acompañe. Para eso existe {app}: junta tu audio y tu portada en un archivo de video que YouTube acepta.',
   'faq.private.q': '¿Mis archivos se suben a algún lado?',
   'faq.private.a':
-    'No. El video se hace dentro de esta pestaña, en tu computadora. Tu portada y tu master nunca se mandan a un servidor, así que puedes usarlo con música que todavía no sale. La página solo descarga el motor de video. No hay cuentas, ni anuncios, ni analíticas.',
+    'No. El video se hace dentro de esta pestaña, en tu computadora. Tu portada y tu master nunca se mandan a un servidor, así que puedes usarlo con música que todavía no sale. La página solo descarga el motor de video. No hay cuentas ni anuncios.',
   'faq.free.q': '¿Es gratis? ¿Le pone marca de agua?',
   'faq.free.a':
     'Es gratis y tu video no lleva marca de agua. No necesitas cuenta ni registrarte, y puedes hacer todos los videos que quieras. {app} es de código abierto, con licencia GPL.',

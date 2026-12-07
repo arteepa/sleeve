@@ -10,6 +10,7 @@ import { setupPreview } from './preview';
 import { defaultResolution, setupQuality } from './quality';
 import { setupSlots } from './slots';
 import { canRender, createStore, type Notice, type State } from './state';
+import { countRender } from './usage';
 
 /**
  * Controller: owns the store and every side effect (engine calls, object URLs,
@@ -194,6 +195,7 @@ export function startApp(): void {
         resultUrl: URL.createObjectURL(result.blob),
         engine: { state: 'ready', ratio: 1 },
       });
+      if (!useMockEngine) countRender();
     } catch (err) {
       if (renderAbort !== ac) return;
       const error = toUiError(err);
